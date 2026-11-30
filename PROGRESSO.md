@@ -157,3 +157,11 @@ Limites de verificação até agora: não há acesso daqui ao Radio Browser, ao 
 - Site estático (sem React/Next): usado o snippet HTML do Vercel (window.va + /_vercel/insights/script.js) em todas as páginas (via __ADS_HEAD__ do build) e nas páginas /radios (api/_lib/radios.js). Sem pacote npm. Sem cookies; citado em privacidade.html.
 - Ativar: Vercel > projeto > Analytics > Enable (uma vez), depois novo deploy. Dados aparecem em ~30 s (bloqueadores de anúncio podem esconder visitas).
 - Testes: 257 ok.
+
+## Parte 30 — Nome GLOBO SOUND, domínio globosound.com, ads.txt e segurança
+- Marca renomeada de WAVE GLOBAL para GLOBO SOUND em todo o projeto (páginas, i18n, manifest, SEO, worker, testes). Chaves internas de armazenamento (wg.*) mantidas para não perder dados dos usuários.
+- Domínio: SITE_URL padrão agora https://globosound.com (canonical, Open Graph, sitemap, robots). Falta no Vercel: adicionar o domínio e apontar o DNS (ver passos no chat).
+- ads.txt: arquivo na raiz do projeto + gerado no build: google.com, pub-6760898010595076, DIRECT, f08c47fec0942fa0.
+- Pop-up da cidade não abre mais sozinho ao tocar numa cidade; só pelo botão "Estações".
+- Segurança: removido 'unsafe-eval' do CSP; Permissions-Policy mais restrita; worker de streams passou a seguir redirecionamentos um a um com as mesmas regras e bloqueia IP em decimal/hex; pasta src/ antiga removida.
+- Testes: 257 ok.

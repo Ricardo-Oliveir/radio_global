@@ -125,7 +125,7 @@ function paintPlayer(){
   refreshFavUI();
   $$('.st-row').forEach(r => r.setAttribute('aria-current', st && S.reg.get(r.dataset.id) && S.reg.get(r.dataset.id).id === st.id ? 'true' : 'false'));
   if ('mediaSession' in navigator && st){
-    navigator.mediaSession.metadata = new MediaMetadata({ title: st.name, artist: S.city ? cityLabel(S.city) : st.country, album: 'WAVE GLOBAL', artwork: [{ src: st.favicon || '/assets/img/icon-192.png', sizes: '192x192' }] });
+    navigator.mediaSession.metadata = new MediaMetadata({ title: st.name, artist: S.city ? cityLabel(S.city) : st.country, album: 'GLOBO SOUND', artwork: [{ src: st.favicon || '/assets/img/icon-192.png', sizes: '192x192' }] });
     navigator.mediaSession.playbackState = playing ? 'playing' : 'paused';
   }
 }
@@ -299,7 +299,7 @@ let globe = null;
 function initGlobe(){
   globe = new Globe(E.globe, E.globeWrap, S.cities, {
     onZoomed: z => { E.showAll.hidden = !z; },
-    onSelect: c => { player.unlock(); if (trip && trip.active) trip.pause(); selectCity(c, { pop: !MOB.matches }); },
+    onSelect: c => { player.unlock(); if (trip && trip.active) trip.pause(); selectCity(c); },
     onHover: c => { if (c) E.globeHint.textContent = `${c.n}, ${c.p}. Toque para ouvir.`; else if (S.city) E.globeHint.textContent = `${S.city.n}, ${S.city.p}.`; },
     onMiss: () => { E.globeHint.textContent = 'Nenhuma cidade perto desse ponto. Gire o globo ou aproxime.'; },
     onFirstDraw: () => E.globePoster.classList.add('off')
@@ -572,7 +572,7 @@ async function openDoc(url, push = true){
 }
 function closeDoc(push = true){
   if (E.pageView.hidden) return;
-  setDocOpen(false); E.pageBody.replaceChildren(); document.title = 'WAVE GLOBAL · The world. One frequency.';
+  setDocOpen(false); E.pageBody.replaceChildren(); document.title = 'GLOBO SOUND · The world. One frequency.';
   if (push && DOC.test(location.pathname)) history.pushState({}, '', '/');
 }
 document.addEventListener('click', e => {

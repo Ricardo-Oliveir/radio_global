@@ -1,4 +1,4 @@
-/* WAVE GLOBAL · folha de estilo. Mobile primeiro; breakpoints: 375, 481, 768, 1024, 1280. */
+/* GLOBO SOUND · folha de estilo. Mobile primeiro; breakpoints: 375, 481, 768, 1024, 1280. */
 :root{
   --glass:rgba(10,10,10,.86);--player-bg:rgba(14,14,15,.97);--bg:#0a0a0a;--bg2:#0f0f10;--surface:#141415;--surface2:#1e1e20;--line:rgba(236,228,214,.12);
   --text:#ece8e1;--dim:#9b968c;--blue:#8fa7b8;--blue2:#b4c7d4;--coral:#ff5d73;--ok:#3ecf8e;--warn:#f5b84b;
@@ -753,3 +753,10 @@ body.bigglobe .ad-panel,body.bigglobe .pop-bg,body.bigglobe #popBtn{display:none
 }
 @media (max-width:767px){.info-card,.map-credit{bottom:96px}.info-card{display:none!important}}
 :root[data-theme="light"] .info-card{border-color:rgba(24,20,14,.12)}
+/* painel direito: sem anúncio/carrossel, vira só o cartão de informações (sem área vazia) */
+@media (min-width:768px){
+  .ad-panel{align-self:start;min-height:0!important}
+  .ad-panel .ad-pages{display:none}
+  .ad-panel .ad-pages:has(.pg:not([hidden])){display:block}
+  .ad-panel:not(:has(.info-card:not([hidden]))):not(:has(.pg:not([hidden]))){display:none}
+}

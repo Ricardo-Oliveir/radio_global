@@ -8,7 +8,7 @@ const env = process.env;
 const cfg = (() => { try { return JSON.parse(readFileSync('site.config.json', 'utf8')); } catch { return {}; } })();
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const OUT = env.BUILD_DIR || 'dist';
-const SITE = (env.SITE_URL || (env.VERCEL_PROJECT_PRODUCTION_URL ? 'https://' + env.VERCEL_PROJECT_PRODUCTION_URL : 'https://radioglobal-phi.vercel.app')).replace(/\/$/, '');
+const SITE = (env.SITE_URL || (env.VERCEL_PROJECT_PRODUCTION_URL ? 'https://' + env.VERCEL_PROJECT_PRODUCTION_URL : 'https://globosound.com')).replace(/\/$/, '');
 const client = (env.GOOGLE_ADSENSE_CLIENT || cfg.adsClient || '').trim(), slot = (env.GOOGLE_ADSENSE_SLOT || cfg.adsSlot || '').trim();
 const streamProxy = (/^https:\/\/[^\s"'<>]+$/.test((env.STREAM_PROXY_URL || cfg.streamProxy || '').trim()) ? (env.STREAM_PROXY_URL || cfg.streamProxy).trim() : '');
 const slots = Object.fromEntries(['header', 'between', 'side', 'content', 'footer', 'loc', 'loc2', 'mtop', 'locResp'].map(k => [k, env['GOOGLE_ADSENSE_SLOT_' + k.toUpperCase()] || (cfg.adsSlots || {})[k]]));
@@ -43,13 +43,13 @@ writeFileSync(join(OUT, 'anuncios/lista.json'), JSON.stringify({ itens: listar('
 const contactLine = contact ? `<a href="mailto:${contact}">${contact}</a>` : 'E-mail: em breve. Use as redes acima.';
 const walk = d => readdirSync(d).flatMap(n => { const p = join(d, n); return statSync(p).isDirectory() ? walk(p) : [p]; });
 for (const f of walk(OUT)) if (['.html', '.webmanifest'].includes(extname(f))){
-  writeFileSync(f, readFileSync(f, 'utf8').replaceAll('__SITE_URL__', SITE).replaceAll('__CONTACT_LINE__', contactLine).replaceAll('__ADS_HEAD__', adsHead).replaceAll('__DEV_BLOCK__', devBlock).replaceAll('__DEV_NAME__', esc(devName || 'Desenvolvedor do WAVE GLOBAL')).replaceAll('__CONTACT_LINKS__', contactLinks));
+  writeFileSync(f, readFileSync(f, 'utf8').replaceAll('__SITE_URL__', SITE).replaceAll('__CONTACT_LINE__', contactLine).replaceAll('__ADS_HEAD__', adsHead).replaceAll('__DEV_BLOCK__', devBlock).replaceAll('__DEV_NAME__', esc(devName || 'Desenvolvedor do GLOBO SOUND')).replaceAll('__CONTACT_LINKS__', contactLinks));
 }
 const hash = createHash('sha1'); for (const f of walk(OUT).sort()) if (!/config\.js$|version\.json$/.test(f)) hash.update(f).update(readFileSync(f));
 const version = hash.digest('hex').slice(0, 10);
 writeFileSync(join(OUT, 'version.json'), JSON.stringify({ v: version }) + '\n');
 writeFileSync(join(OUT, 'assets/js/config.js'), `// Gerado por scripts/build.mjs\nexport default ${JSON.stringify({ adsInApp: env.ADS_IN_APP === '1', tileUrl, tileMaxZ, version, adsClient: okClient ? client : '', adsSlot: /^\d+$/.test(slot) ? slot : '', adsSlots: slots, contactEmail: contact, streamProxy: streamProxy })};\n`);
-writeFileSync(join(OUT, 'ads.txt'), okClient ? `google.com, ${client.replace(/^ca-/, '')}, DIRECT, f08c47fec0942fa0\n` : '# Defina GOOGLE_ADSENSE_CLIENT para gerar a linha do AdSense\n');
+writeFileSync(join(OUT, 'ads.txt'), okClient ? `google.com, ${client.replace(/^ca-/, '')}, DIRECT, f08c47fec0942fa0\n` : readFileSync('ads.txt', 'utf8')); // ads.txt do AdSense (também existe na raiz do projeto)
 writeFileSync(join(OUT, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
 
 // ---- Páginas /radios/... são geradas por api/radios.js (sem milhares de arquivos); aqui só entram no sitemap.
@@ -57,4 +57,4 @@ import { index as radiosIndex, urls as radiosUrls } from '../api/_lib/radios.js'
 const urls = radiosUrls(radiosIndex(JSON.parse(readFileSync('assets/cities.json', 'utf8'))));
 const pages = ['', 'sobre.html', 'contato.html', 'privacidade.html', 'cookies.html', 'termos.html'];
 writeFileSync(join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${pages.map(p => `  <url><loc>${SITE}/${p}</loc></url>`).concat(urls.map(u => `  <url><loc>${SITE}${u}</loc></url>`)).join('\n')}\n</urlset>\n`);
-console.log(`WAVE GLOBAL build ok · ${SITE} · anúncios: ${okClient ? 'configurados' : 'desligados'} · desenvolvedor: ${devBlock ? 'exibido' : 'não configurado'}`);
+console.log(`GLOBO SOUND build ok · ${SITE} · anúncios: ${okClient ? 'configurados' : 'desligados'} · desenvolvedor: ${devBlock ? 'exibido' : 'não configurado'}`);

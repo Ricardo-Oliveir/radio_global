@@ -1,4 +1,4 @@
-# WAVE GLOBAL
+# GLOBO SOUND
 **THE WORLD. ONE FREQUENCY.**
 
 Plataforma para explorar o planeta pelas rádios ao vivo: gire o globo, escolha uma cidade e ouça as estações de lá, com horário local, favoritos, histórico e descoberta por país, continente e categoria.
@@ -33,7 +33,7 @@ Veja `.env.example`. Todas são opcionais.
 
 | Variável | Para quê |
 |---|---|
-| `SITE_URL` | URL canônica, Open Graph e sitemap (padrão `https://radioglobal-phi.vercel.app`) |
+| `SITE_URL` | URL canônica, Open Graph e sitemap (padrão `https://globosound.com`) |
 | `GOOGLE_ADSENSE_CLIENT` | ID do editor, `ca-pub-…` |
 | `GOOGLE_ADSENSE_SLOT` | Bloco de anúncio padrão (só dígitos) |
 | `GOOGLE_ADSENSE_SLOT_HEADER/_BETWEEN/_SIDE/_CONTENT/_FOOTER` | Blocos por posição (opcional) |
@@ -58,4 +58,4 @@ Posições: horizontal abaixo do cabeçalho (≥ 768 px), entre o globo e a desc
 - Bandeiras vêm do flagcdn.com; mapa e bibliotecas do jsDelivr (carregados depois do conteúdo principal).
 
 ## Marca
-Nome oficial: WAVE GLOBAL. Slogan: THE WORLD. ONE FREQUENCY. Símbolo: planeta com onda de rádio (`assets/img/mark.svg`).
+Nome oficial: GLOBO SOUND. Slogan: THE WORLD. ONE FREQUENCY. Símbolo: planeta com onda de rádio (`assets/img/mark.svg`).

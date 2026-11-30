@@ -17,12 +17,12 @@ const page = (SITE, { path, title, desc, h1, lead, openUrl, crumbs, links, links
 <script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: crumbs.map(([n, u], i) => ({ '@type': 'ListItem', position: i + 1, name: n, item: SITE + u })) })}</script>
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)}</script><script defer src="/_vercel/insights/script.js"></script>
 <style>${css}</style></head><body><main>
-<a class="brand" href="/">WAVE GLOBAL</a>
+<a class="brand" href="/">GLOBO SOUND</a>
 <nav aria-label="Navegação">${crumbs.map(([n, u]) => `<a href="${u}">${esc(n)}</a>`).join(' › ')}</nav>
 <h1>${esc(h1)}</h1><p>${esc(lead)}</p>
 <a class="btn" href="${openUrl}">Abrir no globo e ouvir</a>
 <h2>${esc(linksTitle)}</h2><ul>${links.map(([n, u]) => `<li><a href="${u}">${esc(n)}</a></li>`).join('')}</ul>
-<p><small>As estações vêm do diretório aberto Radio Browser e podem variar com o tempo. WAVE GLOBAL — THE WORLD. ONE FREQUENCY.</small></p>
+<p><small>As estações vêm do diretório aberto Radio Browser e podem variar com o tempo. GLOBO SOUND — THE WORLD. ONE FREQUENCY.</small></p>
 </main></body></html>
 `;
 
@@ -36,9 +36,9 @@ export function render(ix, p, SITE){ // p: "br" ou "br/jacutinga"
   p = String(p || '').toLowerCase().replace(/^\/+|\/+$/g, '');
   if (/^[a-z]{2}$/.test(p)){
     const list = ix.byCC.get(p.toUpperCase()); if (!list) return null; const pais = list[0].p, base = `/radios/${p}/`;
-    return page(SITE, { path: base, title: `Rádios ao vivo – ${pais} | WAVE GLOBAL`, desc: `Ouça rádios ao vivo de ${pais} no globo interativo do WAVE GLOBAL. Escolha uma das ${list.length} cidades listadas e sintonize.`, h1: `Rádios ao vivo – ${pais}`, lead: `Explore ${pais} pelo globo e ouça a rádio local. Listamos ${list.length} ${list.length === 1 ? 'cidade' : 'cidades'} do país; as estações de cada lugar são carregadas na hora.`, openUrl: `/?pais=${p.toUpperCase()}`, crumbs: [['WAVE GLOBAL', '/'], [pais, base]], links: list.map(c => [c.n, '/radios/' + ix.slugs.get(c) + '/']), linksTitle: `Cidades de ${pais}` });
+    return page(SITE, { path: base, title: `Rádios ao vivo – ${pais} | GLOBO SOUND`, desc: `Ouça rádios ao vivo de ${pais} no globo interativo do GLOBO SOUND. Escolha uma das ${list.length} cidades listadas e sintonize.`, h1: `Rádios ao vivo – ${pais}`, lead: `Explore ${pais} pelo globo e ouça a rádio local. Listamos ${list.length} ${list.length === 1 ? 'cidade' : 'cidades'} do país; as estações de cada lugar são carregadas na hora.`, openUrl: `/?pais=${p.toUpperCase()}`, crumbs: [['GLOBO SOUND', '/'], [pais, base]], links: list.map(c => [c.n, '/radios/' + ix.slugs.get(c) + '/']), linksTitle: `Cidades de ${pais}` });
   }
   const c = ix.bySlug.get(p); if (!c) return null; const list = ix.byCC.get(c.c), base = `/radios/${c.c.toLowerCase()}/`, sl = `/radios/${p}/`;
   const near = list.filter(x => x !== c).map(x => [km(c, x), x]).sort((a, b) => a[0] - b[0]).slice(0, 12).map(([, x]) => [x.n, '/radios/' + ix.slugs.get(x) + '/']);
-  return page(SITE, { path: sl, title: `Rádios ao vivo de ${c.n}, ${c.p} | WAVE GLOBAL`, desc: `Ouça as rádios de ${c.n}, ${c.p} ao vivo. O globo do WAVE GLOBAL leva você até lá e sintoniza a rádio local ou as mais próximas.`, h1: `Rádios de ${c.n}, ${c.p}`, lead: `Viaje até ${c.n} (${c.p}) pelo globo e ouça a rádio local ao vivo. Se não houver estação exatamente na cidade, mostramos as mais próximas e a distância.`, openUrl: `/?c=${p}`, crumbs: [['WAVE GLOBAL', '/'], [c.p, base], [c.n, sl]], links: near, linksTitle: `Outras cidades de ${c.p}` });
+  return page(SITE, { path: sl, title: `Rádios ao vivo de ${c.n}, ${c.p} | GLOBO SOUND`, desc: `Ouça as rádios de ${c.n}, ${c.p} ao vivo. O globo do GLOBO SOUND leva você até lá e sintoniza a rádio local ou as mais próximas.`, h1: `Rádios de ${c.n}, ${c.p}`, lead: `Viaje até ${c.n} (${c.p}) pelo globo e ouça a rádio local ao vivo. Se não houver estação exatamente na cidade, mostramos as mais próximas e a distância.`, openUrl: `/?c=${p}`, crumbs: [['GLOBO SOUND', '/'], [c.p, base], [c.n, sl]], links: near, linksTitle: `Outras cidades de ${c.p}` });
 }

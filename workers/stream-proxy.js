@@ -1,4 +1,4 @@
-// Proxy de streams de rádio para o WAVE GLOBAL (Cloudflare Worker).
+// Proxy de streams de rádio para o GLOBO SOUND (Cloudflare Worker).
 // Resolve três coisas: rádios em http:// tocando num site https://, CORS (necessário para o medidor de áudio) e abuso.
 // Variáveis: ALLOWED_ORIGINS = "https://seu-site.vercel.app,https://seu-dominio.com" (obrigatória).
 // Opcional: binding de rate limit "RL" (Cloudflare Rate Limiting) para limitar por IP.
@@ -18,8 +18,15 @@ export default {
     let target; try { target = new URL(new URL(req.url).searchParams.get('u') || ''); } catch { return json({ error: 'url' }, 400, cors); }
     if (!/^https?:$/.test(target.protocol) || target.username || target.password || PRIVATE.test(target.hostname)) return json({ error: 'blocked' }, 400, cors);
     if (target.port && !/^(80|443|[1-9]\d{3,4})$/.test(target.port)) return json({ error: 'port' }, 400, cors);
-    let up;
-    try { up = await fetch(target.href, { headers: { 'User-Agent': 'WaveGlobal/1.0', 'Icy-MetaData': '0', Accept: 'audio/*,*/*;q=0.5' }, redirect: 'follow' }); }
+    if (/^(0x[0-9a-f]+|\d+)$/i.test(target.hostname)) return json({ error: 'blocked' }, 400, cors); // IP "disfarçado" (decimal/hex); IPs normais com pontos seguem pelas regras abaixo
+    let up, hops = 0;
+    try { // redirecionamentos seguidos à mão: cada destino passa pelas mesmas regras (evita desvio para endereço interno)
+      for (;;){
+        up = await fetch(target.href, { headers: { 'User-Agent': 'GloboSound/1.0', 'Icy-MetaData': '0', Accept: 'audio/*,*/*;q=0.5' }, redirect: 'manual' });
+        if (up.status >= 300 && up.status < 400 && up.headers.get('location') && hops++ < 3){ const nx = new URL(up.headers.get('location'), target); if (!/^https?:$/.test(nx.protocol) || nx.username || nx.password || PRIVATE.test(nx.hostname)) return json({ error: 'blocked' }, 400, cors); target = nx; continue; }
+        break;
+      }
+    }
     catch { return json({ error: 'upstream' }, 502, cors); }
     const type = up.headers.get('content-type') || '';
     if (!up.ok || !up.body || !AUDIO.test(type)){ try { up.body && up.body.cancel(); } catch {} return json({ error: 'not_audio' }, 415, cors); }

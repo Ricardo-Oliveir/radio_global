@@ -1,4 +1,4 @@
-// Testes de interface do WAVE GLOBAL (Playwright). Uso: node tests/run.cjs
+// Testes de interface do GLOBO SOUND (Playwright). Uso: node tests/run.cjs
 // Sobe o site de dist/ (e dist-ads/ para o teste de anúncios) em um servidor local, simula a API de rádios e o áudio.
 const http = require('http'), fs = require('fs'), path = require('path'), { execSync } = require('child_process');
 let chromium; try { ({ chromium } = require('playwright')); } catch { console.error('Instale o Playwright: npm i -D playwright'); process.exit(1); }
