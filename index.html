@@ -3,8 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>GLOBO SOUND · The world. One frequency.</title>
-<meta name="description" content="GLOBO SOUND: globo com rádios ao vivo de mais de 35.000 cidades. Toque numa cidade e ouça. Mostra a hora local, favoritos e busca por país, continente e gênero.">
+<title>GLOBO SOUND · Rádios ao vivo do mundo · Live world radio online</title>
+<meta name="description" content="Ouça rádios ao vivo de mais de 35.000 cidades num globo interativo, grátis e sem cadastro. Listen to live radio from around the world on a 3D globe. Escucha radio en vivo de todo el mundo.">
+<meta name="keywords" content="rádio online, rádios ao vivo, rádio do mundo, ouvir rádio, rádios do Brasil, globo de rádios, live radio, online radio, world radio, radio stations, listen to radio online, radio map, internet radio, radio garden alternative, radio en vivo, radio online, emisoras del mundo, escuchar radio, radios de todo el mundo, radio en direct, radio du monde, Radio live, Weltradio, radio dal vivo, radio ao vivo">
 <meta name="theme-color" content="#0a0a0a">
 <script>try{var t=JSON.parse(localStorage.getItem("wg.theme"));if(t==="light"){document.documentElement.dataset.theme="light";document.querySelector('meta[name=theme-color]').content="#f6f3ee"}}catch(e){}</script>
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
@@ -13,6 +14,7 @@
 <meta name="format-detection" content="telephone=no">
 <link rel="canonical" href="__SITE_URL__/">
 <link rel="alternate" hreflang="pt-BR" href="__SITE_URL__/">
+<link rel="alternate" hreflang="x-default" href="__SITE_URL__/">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/assets/img/favicon-96.png" type="image/png" sizes="96x96">
@@ -20,14 +22,16 @@
 <link rel="manifest" href="/manifest.webmanifest">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="GLOBO SOUND">
-<meta property="og:title" content="GLOBO SOUND · The world. One frequency.">
-<meta property="og:description" content="Rádios ao vivo de mais de 35.000 cidades, num globo.">
+<meta property="og:title" content="GLOBO SOUND · Rádios ao vivo do mundo · Live world radio">
+<meta property="og:description" content="Rádios ao vivo de mais de 35.000 cidades, num globo. Live radio from 35,000+ cities on a globe.">
 <meta property="og:url" content="__SITE_URL__/">
 <meta property="og:image" content="__SITE_URL__/assets/img/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="GLOBO SOUND: globo com rádios ao vivo do mundo inteiro">
 <meta property="og:locale" content="pt_BR">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="es_ES">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="GLOBO SOUND · The world. One frequency.">
 <meta name="twitter:description" content="Rádios ao vivo de mais de 35.000 cidades, num globo.">
@@ -39,7 +43,7 @@
 <link rel="stylesheet" href="/assets/css/styles.css">
 <link rel="modulepreload" href="/assets/js/app.js">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"GLOBO SOUND","alternateName":"The world. One frequency.","url":"__SITE_URL__/","inLanguage":"pt-BR","potentialAction":{"@type":"SearchAction","target":"__SITE_URL__/?q={search_term_string}","query-input":"required name=search_term_string"}}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"GLOBO SOUND","url":"__SITE_URL__/","applicationCategory":"MultimediaApplication","operatingSystem":"Qualquer navegador","inLanguage":"pt-BR","description":"Globo interativo com rádios ao vivo de mais de 35.000 cidades.","offers":{"@type":"Offer","price":"0","priceCurrency":"BRL"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"GLOBO SOUND","url":"__SITE_URL__/","applicationCategory":"MultimediaApplication","operatingSystem":"Qualquer navegador","inLanguage":["pt-BR","en","es"],"description":"Globo interativo com rádios ao vivo de mais de 35.000 cidades. Interactive globe with live radio from 35,000+ cities. Globo interactivo con radio en vivo.","keywords":"rádio online, live radio, world radio, radio en vivo, internet radio","featureList":["Rádios ao vivo / Live radio","Busca por país, cidade e gênero / Search by country, city, genre","Favoritos / Favorites"],"offers":{"@type":"Offer","price":"0","priceCurrency":"BRL"}}</script>
 __ADS_HEAD__</head>
 <body>
 <svg class="sprite" width="0" height="0" aria-hidden="true" focusable="false">
@@ -77,6 +81,7 @@ __ADS_HEAD__</head>
       <img src="/assets/img/mark.svg" width="34" height="34" alt="">
       <span class="brand-text"><span class="brand-name">GLOBO <b>SOUND</b></span><span class="brand-tag">THE WORLD. ONE FREQUENCY.</span></span>
     </a>
+    <button class="icon-btn m-menu-btn" id="mMenuBtn" type="button" aria-haspopup="dialog" aria-label="Abrir menu"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
     <button class="icon-btn search-btn" id="searchBtn" type="button" aria-expanded="false" aria-controls="searchForm" aria-label="Buscar"><svg class="ic"><use href="#i-search"/></svg></button>
     <div class="hdr-act">
       <select class="lang-sel" id="langSel" aria-label="Idioma"></select>
@@ -229,12 +234,26 @@ __ADS_HEAD__</head>
   </div>
 
   <div class="wrap"><div class="ad" data-ad="content" data-show="all" hidden></div></div>
+  <div class="m-menu-bar" id="mMenuBar" role="tablist" aria-label="Menu" hidden>
+    <button class="icon-btn" id="mmClose" type="button" aria-label="Voltar ao globo"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <button role="tab" data-mt="disc" type="button">Descobrir</button>
+    <button role="tab" data-mt="fav" type="button">Favoritas</button>
+    <button role="tab" data-mt="more" type="button">Mais</button>
+  </div>
+  <section class="m-more" id="mMore" aria-label="Mais">
+    <h2>Páginas</h2>
+    <a href="/sobre.html">Sobre o projeto</a><a href="/sobre.html#contato">Contato</a><a href="/privacidade.html">Política de privacidade</a><a href="/cookies.html">Política de cookies</a><a href="/termos.html">Termos de uso</a>
+    <h2>Preferências</h2>
+    <button type="button" id="mmTheme">Alternar tema claro/escuro</button>
+    <label class="m-lang">Idioma <select id="mmLang"><option value="pt">Português</option><option value="en">English</option><option value="es">Español</option></select></label>
+  </section>
 </main>
 
 <footer class="site-footer">
   <div class="wrap foot">
     <div class="foot-brand">
       <a class="brand" href="/" aria-label="GLOBO SOUND"><img src="/assets/img/mark.svg" width="30" height="30" alt=""><span class="brand-text"><span class="brand-name">GLOBO <b>SOUND</b></span><span class="brand-tag">THE WORLD. ONE FREQUENCY.</span></span></a>
+      <p class="dim seo-i18n"><span lang="pt-BR">Rádio online grátis: ouça estações ao vivo do Brasil e do mundo, por cidade, país e gênero.</span> <span lang="en">Free online radio: listen to live stations from around the world by city, country and genre.</span> <span lang="es">Radio en vivo gratis: escucha emisoras de todo el mundo por ciudad, país y género.</span></p>
       <p class="dim">As rádios são de terceiros e transmitidas diretamente pelas emissoras. O GLOBO SOUND apenas ajuda a encontrá-las.</p>
     </div>
     <nav aria-label="Rodapé"><h2>Projeto</h2><ul><li><a href="/sobre.html">Sobre o projeto</a></li><li><a href="/sobre.html#contato">Contato</a></li><li><a href="#descobrir">Descobrir</a></li></ul></nav>

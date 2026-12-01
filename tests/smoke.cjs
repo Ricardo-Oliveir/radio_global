@@ -106,6 +106,10 @@ const WIDTHS_ = process.env.W ? process.env.W.split(',').map(Number) : WIDTHS;
     const st = await page.evaluate(() => ({ state: window.__wg.player.state, name: document.getElementById('pName').textContent, audios: window.__audios, locCity: document.getElementById('locCity').textContent, clock: document.getElementById('clockTime').textContent, tz: document.getElementById('clockTz').textContent }));
     ok(`${w}px · player tocando após escolher cidade`, st.state === 'playing', st);
     ok(`${w}px · um único Audio()`, st.audios === 1, st.audios);
+    { const f1 = await page.evaluate(() => { const l = document.querySelector('link[data-anim]'); return l ? l.href : ''; }); await page.waitForTimeout(600);
+      const f2 = await page.evaluate(() => { const l = document.querySelector('link[data-anim]'); return l ? l.href : ''; });
+      ok(`${w}px · ícone da aba anima enquanto toca`, f1.startsWith('data:image/png') && f2.startsWith('data:image/png') && f1 !== f2, [f1.length, f2.length]); }
+
     ok(`${w}px · relógio local`, /^\d{2}:\d{2}/.test(st.clock) && !!st.tz, st);
     c = await page.evaluate(layoutChecks);
     ok(`${w}px · sem rolagem horizontal (tocando)`, c.hscroll <= 0, c.hscroll);
@@ -257,15 +261,31 @@ const WIDTHS_ = process.env.W ? process.env.W.split(',').map(Number) : WIDTHS;
     const { ctx, page, errs } = await newPage(browser, 390, A.url, { 'wg.consent': '"no"' });
     await page.goto(A.url + '/?teste'); await page.waitForFunction(() => window.__wg && window.__wg.S.cities.length > 1900, null, { timeout: 15000 }).catch(() => {}); await page.waitForTimeout(900);
     const vis = ids => page.evaluate(ids => ids.filter(i => { const e = document.querySelector(i); return e && e.getClientRects().length > 0 && getComputedStyle(e).visibility !== 'hidden'; }), ids);
-    const sh = await vis(['#searchBtn', '#pPlay', '#pNext', '#pName', '#globe']);
-    ok('390px · celular: lupa, play, pular, nome e globo visíveis', sh.length === 5, sh);
-    const hid = await vis(['#menuBtn', '#langSel', '#themeBtn', '#randomBtn', '#tripBtn', '#zIn2', '#zOut2', '#pVol', '#pMore', '#pPrev', '#pFav', '#pOther', '#pStatus', '#adTop', '#popBtn', '#countrySel', '#nearBtn', '#globeHint', '.stage-intro h1', '#loc', '#descobrir', '.site-footer', '#geoCta']);
+    const sh = await vis(['#searchBtn', '#mMenuBtn', '#pFav', '#pPlay', '#pNext', '#pName', '#globe']);
+    ok('390px · celular: lupa, menu, coração, play, pular, nome e globo visíveis', sh.length === 7, sh);
+    const hid = await vis(['#menuBtn', '#langSel', '#themeBtn', '#randomBtn', '#tripBtn', '#zIn2', '#zOut2', '#pVol', '#pMore', '#pPrev', '#pOther', '#pStatus', '#adTop', '#popBtn', '#countrySel', '#nearBtn', '#globeHint', '.stage-intro h1', '#loc', '#descobrir', '.site-footer', '#geoCta']);
     ok('390px · celular: todo o resto escondido', hid.length === 0, hid);
     const vb = await page.evaluate(() => { const b = document.getElementById('visBox'); b.hidden = false; const r = b.getClientRects().length; b.hidden = true; return r; });
     ok('390px · celular: "Cidades visitadas" nunca aparece por cima do globo', vb === 0, vb);
     const lay = await page.evaluate(() => { const w = document.getElementById('globeWrap').getBoundingClientRect(); return { ww: Math.round(w.width), wh: Math.round(w.height), vw: innerWidth, vh: innerHeight, sy: document.documentElement.scrollHeight - innerHeight, sx: document.documentElement.scrollWidth - innerWidth, ov: getComputedStyle(document.body).overflow, ta: getComputedStyle(document.getElementById('globe')).touchAction, R: Math.round(window.__wg.globe.R), W: window.__wg.globe.W }; });
     ok('390px · celular: globo ocupa a tela toda, sem rolagem, com touch-action none', lay.ww === lay.vw && lay.wh === lay.vh && lay.sy <= 0 && lay.sx <= 0 && lay.ov === 'hidden' && lay.ta === 'none', lay);
     ok('390px · celular: globo grande (ocupa quase toda a largura)', lay.R * 2 >= lay.W * .9, lay);
+    { // menu do celular
+      await page.click('#mMenuBtn'); await page.waitForTimeout(300);
+      const m1 = await vis(['#mMenuBar', '#descobrir', '#filters', '#pPlay']);
+      ok('390px · menu: abre com Descobrir, filtros e player visível', m1.length === 4, m1);
+      const f1 = await vis(['#favoritos', '#mMore']);
+      ok('390px · menu: Favoritas e Mais ficam escondidas na aba Descobrir', f1.length === 0, f1);
+      await page.click('[data-mt="fav"]'); await page.waitForTimeout(200);
+      const m2 = await vis(['#favoritos']); const m2b = await vis(['#descobrir']);
+      ok('390px · menu: aba Favoritas mostra só as favoritas', m2.length === 1 && m2b.length === 0, [m2, m2b]);
+      await page.click('[data-mt="more"]'); await page.waitForTimeout(200);
+      const lk = await page.evaluate(() => [...document.querySelectorAll('#mMore a')].map(a => a.getAttribute('href')));
+      ok('390px · menu: aba Mais lista as páginas do site', lk.length === 5 && lk.some(h => h.includes('privacidade')), lk);
+      await page.click('#mmClose'); await page.waitForTimeout(300);
+      const m3 = await page.evaluate(() => ({ open: document.body.classList.contains('m-menu'), g: document.getElementById('globe').getClientRects().length > 0 }));
+      ok('390px · menu: voltar fecha e mostra o globo', !m3.open && m3.g, m3);
+    }
     await page.click('#searchBtn'); await page.waitForTimeout(250);
     const o1 = await page.evaluate(() => ({ q: document.getElementById('q').getClientRects().length > 0, foc: document.activeElement === document.getElementById('q') }));
     ok('390px · celular: lupa abre o campo de busca em overlay com foco', o1.q && o1.foc, o1);

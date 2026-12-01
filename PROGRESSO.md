@@ -165,3 +165,12 @@ Limites de verificação até agora: não há acesso daqui ao Radio Browser, ao 
 - Pop-up da cidade não abre mais sozinho ao tocar numa cidade; só pelo botão "Estações".
 - Segurança: removido 'unsafe-eval' do CSP; Permissions-Policy mais restrita; worker de streams passou a seguir redirecionamentos um a um com as mesmas regras e bloqueia IP em decimal/hex; pasta src/ antiga removida.
 - Testes: 257 ok.
+
+## Parte 31 — Menu e favoritas no celular
+- Celular (≤767px): coração (favoritar) volta ao player; botão ☰ no topo abre uma tela cheia com abas **Descobrir** (filtros), **Favoritas** e **Mais** (Sobre, Contato, Privacidade, Cookies, Termos, tema e idioma).
+- Botão voltar do Android/Esc fecham o menu (history.pushState). Player continua visível por cima.
+- Desktop inalterado. Testes novos em tests/smoke.cjs.
+
+## Parte 32 — SEO multilíngue e ícone da aba animado
+- index.html: title/description PT+EN+ES, meta keywords (PT/EN/ES/FR/DE/IT), hreflang x-default, og:locale:alternate, JSON-LD com inLanguage/keywords/featureList, parágrafo trilíngue visível no rodapé.
+- assets/js/favicon.js: ícone da aba vira equalizador animado (canvas, 220 ms) enquanto toca; volta ao ícone normal ao pausar; respeita prefers-reduced-motion. (GIF não anima na aba do Chrome/Safari, por isso canvas.)

@@ -1,4 +1,5 @@
 import { initAdCarousel } from './adcarousel.js';
+import { animateFavicon } from './favicon.js';
 import { $, $$, h, icon, store, norm, debounce, flagUrl, shuffle, distKm } from './util.js';
 import * as radio from './radio.js';
 import { Player } from './player.js';
@@ -21,7 +22,7 @@ const S = {
   opts: Object.assign({ auto: false, mins: 5, spin: matchMedia('(hover:hover) and (pointer:fine)').matches }, store.get('opts', {})), reg: new Map(), tab: 'pop', tabArg: {}, autoT: 0
 };
 const E = {};
-for (const id of ['menuBtn', 'nav', 'q', 'searchForm', 'searchPanel', 'globe', 'globeWrap', 'globePoster', 'globeHint', 'randomBtn', 'countrySel', 'fullBtn', 'locFlag', 'locCity', 'locCountry', 'clock', 'clockTime', 'clockDn', 'clockWeek', 'clockDate', 'clockTz', 'locStations', 'locNote', 'stList', 'similarBox', 'similarList', 'filters', 'grid', 'gridStatus', 'favGrid', 'favEmpty', 'favCount', 'pLogo', 'pName', 'pMeta', 'pLive', 'pPrev', 'pPlay', 'pNext', 'pOther', 'pFav', 'pMute', 'pVol', 'pQuality', 'pOpts', 'pStatus', 'optsDlg', 'optAuto', 'optMins', 'optSpin', 'optNight', 'optClear', 'consent', 'cYes', 'cNo', 'consentBtn', 'player', 'year', 'tripBtn', 'tripBar', 'tripTitle', 'tripStop', 'tripProg', 'tripPause', 'tripNext', 'tripEnd', 'tripFill', 'tripDlg', 'tripFrom', 'tripTo', 'tripDwell', 'tripGo', 'pageView', 'pageBody', 'optTrip', 'searchBtn', 'infoCard', 'infoFlag', 'infoCity', 'infoCountry', 'infoDn', 'infoTime', 'infoDate', 'infoRadio', 'pMore', 'loc', 'popBg', 'popBtn', 'adPanel', 'pVu', 'optNoise', 'nearBtn', 'geoCta', 'geoBtn', 'geoSkip', 'onAir', 'oaStation', 'oaPlace', 'oaTime', 'oaNext', 'oaHist', 'oaAuto', 'zIn2', 'zOut2', 'loc', 'locTime', 'sheetBtn', 'sheetTxt', 'showAll', 'navGlobe', 'adCar', 'updBar', 'updBtn', 'updX', 'bgPanel', 'bgExit', 'player', 'themeBtn', 'cityFilters', 'tripFromQ', 'tripToQ', 'tripSwap', 'tripMe', 'tripRes', 'tripSt', 'visList', 'visBox'])
+for (const id of ['menuBtn', 'nav', 'q', 'searchForm', 'searchPanel', 'globe', 'globeWrap', 'globePoster', 'globeHint', 'randomBtn', 'countrySel', 'fullBtn', 'locFlag', 'locCity', 'locCountry', 'clock', 'clockTime', 'clockDn', 'clockWeek', 'clockDate', 'clockTz', 'locStations', 'locNote', 'stList', 'similarBox', 'similarList', 'filters', 'grid', 'gridStatus', 'favGrid', 'favEmpty', 'favCount', 'pLogo', 'pName', 'pMeta', 'pLive', 'pPrev', 'pPlay', 'pNext', 'pOther', 'pFav', 'pMute', 'pVol', 'pQuality', 'pOpts', 'pStatus', 'optsDlg', 'optAuto', 'optMins', 'optSpin', 'optNight', 'optClear', 'consent', 'cYes', 'cNo', 'consentBtn', 'player', 'year', 'tripBtn', 'tripBar', 'tripTitle', 'tripStop', 'tripProg', 'tripPause', 'tripNext', 'tripEnd', 'tripFill', 'tripDlg', 'tripFrom', 'tripTo', 'tripDwell', 'tripGo', 'pageView', 'pageBody', 'optTrip', 'searchBtn', 'infoCard', 'infoFlag', 'infoCity', 'infoCountry', 'infoDn', 'infoTime', 'infoDate', 'infoRadio', 'pMore', 'mMenuBtn', 'mMenuBar', 'mmClose', 'mMore', 'mmTheme', 'mmLang', 'loc', 'popBg', 'popBtn', 'adPanel', 'pVu', 'optNoise', 'nearBtn', 'geoCta', 'geoBtn', 'geoSkip', 'onAir', 'oaStation', 'oaPlace', 'oaTime', 'oaNext', 'oaHist', 'oaAuto', 'zIn2', 'zOut2', 'loc', 'locTime', 'sheetBtn', 'sheetTxt', 'showAll', 'navGlobe', 'adCar', 'updBar', 'updBtn', 'updX', 'bgPanel', 'bgExit', 'player', 'themeBtn', 'cityFilters', 'tripFromQ', 'tripToQ', 'tripSwap', 'tripMe', 'tripRes', 'tripSt', 'visList', 'visBox'])
   E[id] = document.getElementById(id);
 
 const setIcon = (btn, id) => { btn.replaceChildren(icon(id)); };
@@ -118,6 +119,7 @@ function paintPlayer(){
   const lg = logo(st || { name: '♪' }, 'logo'); E.pLogo.replaceChildren(...lg.childNodes);
   if (!st) E.pLogo.replaceChildren(icon('play'));
   const playing = ps === 'playing' || ps === 'loading';
+  animateFavicon(ps === 'playing');
   setIcon(E.pPlay, playing ? 'pause' : 'play'); E.pPlay.setAttribute('aria-label', labels[ps] || 'Reproduzir');
   E.pLive.hidden = !st || ps === 'idle' || ps === 'paused' || ps === 'error' || ps === 'blocked';
   E.pLive.className = 'live' + (ps === 'loading' ? ' load' : ''); E.pLive.lastChild.textContent = ps === 'loading' ? 'CARREGANDO' : 'AO VIVO';
@@ -240,6 +242,20 @@ function measureSheet(){ document.documentElement.style.setProperty('--sheet-h',
 function setSnap(n){ const on = n > 0; S.snap = on ? 1 : 0; E.loc.dataset.snap = on ? 'mid' : 'peek'; E.loc.classList.toggle('open', on); E.popBg.hidden = !on; document.body.classList.toggle('pop-open', on); E.sheetBtn.setAttribute('aria-expanded', on); E.popBtn.setAttribute('aria-expanded', on); if (on) E.sheetBtn.focus({ preventScroll: true }); }
 function setSheet(on){ setSnap(on ? 1 : 0); }
 E.loc.dataset.snap = 'peek';
+// Menu do celular: tela cheia com Descobrir (filtros), Favoritas e Mais (páginas, tema, idioma). Reaproveita as seções do desktop.
+{ const B = document.body, tabs = [...E.mMenuBar.querySelectorAll('[data-mt]')];
+  const setTab = t => { B.dataset.mtab = t; tabs.forEach(b => b.setAttribute('aria-selected', b.dataset.mt === t)); const r = document.querySelector('.layout-rail'); if (r) r.scrollTop = 0; E.mMore.scrollTop = 0; };
+  const openMenu = t => { B.classList.add('m-menu'); E.mMenuBar.hidden = false; E.mMenuBtn.setAttribute('aria-expanded', 'true'); setTab(t || 'disc'); if (!(history.state && history.state.wgMenu)) history.pushState({ wgMenu: 1 }, ''); };
+  const closeUi = () => { B.classList.remove('m-menu'); E.mMenuBar.hidden = true; delete B.dataset.mtab; E.mMenuBtn.setAttribute('aria-expanded', 'false'); };
+  const closeMenu = () => { if (history.state && history.state.wgMenu) history.back(); else closeUi(); };
+  E.mMenuBtn.addEventListener('click', () => openMenu('disc')); E.mmClose.addEventListener('click', closeMenu);
+  tabs.forEach(b => b.addEventListener('click', () => setTab(b.dataset.mt)));
+  addEventListener('popstate', () => { if (B.classList.contains('m-menu')) closeUi(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && B.classList.contains('m-menu')) closeMenu(); });
+  E.mmTheme.addEventListener('click', () => document.getElementById('themeBtn').click());
+  const ls = document.getElementById('langSel'); if (ls){ const sync = () => { if (ls.options.length) { E.mmLang.innerHTML = ls.innerHTML; E.mmLang.value = ls.value; } }; sync(); E.mMenuBtn.addEventListener('click', sync); ls.addEventListener('change', () => { E.mmLang.value = ls.value; }); E.mmLang.addEventListener('change', () => { ls.value = E.mmLang.value; ls.dispatchEvent(new Event('change', { bubbles: true })); }); }
+  window.__wgMenu = { open: openMenu, close: closeMenu };
+}
 E.sheetBtn.addEventListener('click', () => setSnap(0)); E.popBg.addEventListener('click', () => setSnap(0)); E.popBtn.addEventListener('click', () => setSnap(1));
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && E.loc.classList.contains('open')) setSheet(false); });
 // Painel de publicidade: duas "páginas" (AdSense e carrossel de imagens) que se alternam a cada 30 s só trocando a visibilidade, sem recarregar nem atualizar o anúncio (a política do AdSense proíbe atualização forçada).
