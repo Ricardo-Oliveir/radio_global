@@ -180,3 +180,6 @@ Limites de verificação até agora: não há acesso daqui ao Radio Browser, ao 
 
 ## Parte 34 — Pular no celular (correção 2)
 - Causa: Pular percorria a fila inteira de estações da região (modo near/country) antes de trocar de cidade. Agora só fica na cidade se as estações forem dela (modo city) e no máx. 2 trocas; senão salta para um país a >2.500 km.
+
+## Parte 35 — Páginas de texto traduzidas
+- Sobre, Contato, Privacidade, Cookies e Termos agora traduzem para EN/ES (dicionário DOC_EN/DOC_ES em i18n.js, por trecho de texto, já que links dividem os parágrafos). Título 'Como as sugestões funcionam' virou 'Créditos e fontes de dados'. Teste novo verifica que não sobra português.

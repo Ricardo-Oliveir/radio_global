@@ -250,6 +250,17 @@ const WIDTHS_ = process.env.W ? process.env.W.split(',').map(Number) : WIDTHS;
     ok(`${w}px · links do topo fecham a página interna (sem botão Voltar) e a rádio segue tocando`, res.noBtn && Object.values(res).slice(1).every(r => r.aberta && r.fechou && r.som === 'playing'), res);
     ok(`${w}px · links do topo: sem erros no console`, !errs.length, errs); await ctx.close();
   }
+  for (const lg of ['en', 'es']) { // páginas de texto traduzidas (sem sobras em português)
+    const { ctx, page, errs } = await newPage(browser, 1280, A.url, { 'wg.lang': JSON.stringify(lg), 'wg.consent': '"no"' });
+    await page.goto(A.url + '/?teste'); await page.waitForTimeout(800);
+    const sobras = [];
+    for (const f of ['sobre', 'contato', 'privacidade', 'cookies', 'termos']) {
+      await page.evaluate(f => { const a = [...document.querySelectorAll('a[href="/' + f + '.html"]')].find(x => x.getClientRects().length) || document.querySelector('a[href="/' + f + '.html"]'); a.click(); }, f); await page.waitForTimeout(500);
+      const tx = await page.evaluate(() => document.getElementById('pageView').innerText);
+      const m = tx.match(/\b(você|não|rádios?|estações|nosso|nossa|seu|sua)\b/i); if (m && !(lg === 'es' && /^(rádios?)$/i.test(m[0]))) sobras.push([f, m[0]]);
+    }
+    ok(`1280px · páginas Sobre/Contato/Privacidade/Cookies/Termos totalmente em ${lg.toUpperCase()}`, sobras.length === 0, sobras); await ctx.close();
+  }
   { // tema claro cobre o site inteiro
     const { ctx, page, errs } = await newPage(browser, 1280, A.url, { 'wg.theme': '"light"', 'wg.consent': '"no"' });
     await page.goto(A.url + '/?teste'); await page.waitForTimeout(800);
