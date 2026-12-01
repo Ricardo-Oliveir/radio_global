@@ -299,6 +299,8 @@ const WIDTHS_ = process.env.W ? process.env.W.split(',').map(Number) : WIDTHS;
     await page.click('#pNext'); await page.waitForTimeout(500);
     await page.waitForFunction(() => window.__wg.player.state === 'playing' && window.__wg.S.station && window.__wg.S.station.id !== 'zz-bad' && window.__wg.S.city && window.__wg.S.city.n !== 'Lima', null, { timeout: 40000 }).catch(() => {});
     const o3 = await page.evaluate(() => ({ st: window.__wg.player.state, city: window.__wg.S.city && window.__wg.S.city.n, sid: window.__wg.S.station && window.__wg.S.station.id, msg: getComputedStyle(document.getElementById('pStatus')).display }));
+    const dk = await page.evaluate(() => { const c = window.__wg.S.city, L = c => c.o * Math.PI / 180; const R = Math.PI / 180, la = -12.046, lo = -77.043; const d = 2 * 6371 * Math.asin(Math.sqrt(Math.sin((c.a - la) * R / 2) ** 2 + Math.cos(la * R) * Math.cos(c.a * R) * Math.sin((c.o - lo) * R / 2) ** 2)); return Math.round(d); });
+    ok('390px · celular: Pular leva para longe (>2.500 km da cidade anterior)', dk > 2500, dk);
     ok('390px · celular: Pular troca de estação/cidade e toca sem mostrar erro', o3.st === 'playing' && o3.sid !== 'zz-bad' && o3.msg === 'none', o3);
     ok('390px · celular: sem erros no console', !errs.length, errs); await ctx.close();
   }

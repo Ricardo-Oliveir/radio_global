@@ -214,9 +214,13 @@ async function skipMobile(){
     S.station = reg(st); paintPlayer(); const ok = await player.load(st, 4000);
     if (tok !== skipTok || S.station !== st) return; if (ok){ S.qi = i; onStarted(st); return; }
   }
-  const pool = S.cities.slice(0, S.baseN || S.cities.length).filter(c => !S.city || c !== S.city);
+  // Destino distante: sorteia um PAÍS (não uma cidade, para a Europa/EUA não dominarem) a mais de 2.500 km da cidade atual.
+  const base = S.cities.slice(0, S.baseN || S.cities.length), cur0 = S.city;
+  const far = cur0 ? base.filter(c => c.c !== cur0.c && distKm(cur0.o, cur0.a, c.o, c.a) > 2500) : base;
+  const byC = new Map(); for (const c of (far.length ? far : base)){ if (!byC.has(c.c)) byC.set(c.c, []); byC.get(c.c).push(c); }
+  const pool = [...byC.values()];
   for (let n = 0; n < 6 && pool.length; n++){
-    const c = pool[Math.floor(Math.random() * pool.length)]; S.seen.add(c);
+    const grp = pool[Math.floor(Math.random() * pool.length)], c = grp[Math.floor(Math.random() * grp.length)]; S.seen.add(c);
     const ok = await selectCity(c, { max: 2, ms: 4000 }); if (tok !== skipTok) return; if (ok) return;
   }
 }

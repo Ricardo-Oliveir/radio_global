@@ -174,3 +174,6 @@ Limites de verificação até agora: não há acesso daqui ao Radio Browser, ao 
 ## Parte 32 — SEO multilíngue e ícone da aba animado
 - index.html: title/description PT+EN+ES, meta keywords (PT/EN/ES/FR/DE/IT), hreflang x-default, og:locale:alternate, JSON-LD com inLanguage/keywords/featureList, parágrafo trilíngue visível no rodapé.
 - assets/js/favicon.js: ícone da aba vira equalizador animado (canvas, 220 ms) enquanto toca; volta ao ícone normal ao pausar; respeita prefers-reduced-motion. (GIF não anima na aba do Chrome/Safari, por isso canvas.)
+
+## Parte 33 — Pular no celular vai para longe
+- skipMobile sorteia um país a mais de 2.500 km da cidade atual (antes sorteava qualquer cidade e caía perto). Teste novo.
