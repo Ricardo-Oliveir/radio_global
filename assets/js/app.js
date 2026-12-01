@@ -209,10 +209,12 @@ const MOB = matchMedia('(max-width:767px)');
 let skipTok = 0;
 async function skipMobile(){
   const tok = ++skipTok, q = S.queue.slice(), cur = S.qi;
-  for (let k = 1; k < q.length && k <= 3; k++){
+  // Só fica na mesma cidade se as estações forem mesmo dela (modo 'city') e no máximo 2 trocas; senão vai para longe.
+  const stay = S.cityMode === 'city' && (S.skipIn || 0) < 2;
+  for (let k = 1; stay && k < q.length && k <= 3; k++){
     const i = (cur + k) % q.length, st = q[i]; if (S.station && st.id === S.station.id) continue;
     S.station = reg(st); paintPlayer(); const ok = await player.load(st, 4000);
-    if (tok !== skipTok || S.station !== st) return; if (ok){ S.qi = i; onStarted(st); return; }
+    if (tok !== skipTok || S.station !== st) return; if (ok){ S.qi = i; S.skipIn = (S.skipIn || 0) + 1; onStarted(st); return; }
   }
   // Destino distante: sorteia um PAÍS (não uma cidade, para a Europa/EUA não dominarem) a mais de 2.500 km da cidade atual.
   const base = S.cities.slice(0, S.baseN || S.cities.length), cur0 = S.city;
@@ -294,6 +296,7 @@ async function selectCity(c, { play = true, fly = true, keepList = false, pop = 
     E.popBtn.lastElementChild.textContent = info.cands.length ? `Estações (${info.cands.length})` : 'Estações'; E.locNote.textContent = noteFor(c, info); paintCityList();
   }
   E.globeHint.textContent = `${c.n}, ${c.p}.`;
+  S.cityMode = info.mode; if (play) S.skipIn = 0;
   if (play){ if (!info.cands.length){ status('Nenhuma estação cadastrada para este local.', true); S.station = null; player.stop(); paintPlayer(); return false; } S.navMove = false; const ok = await tryQueue(info.cands, 0, max, ms); paintPlayer(); return ok; }
   paintPlayer();
 }

@@ -177,3 +177,6 @@ Limites de verificação até agora: não há acesso daqui ao Radio Browser, ao 
 
 ## Parte 33 — Pular no celular vai para longe
 - skipMobile sorteia um país a mais de 2.500 km da cidade atual (antes sorteava qualquer cidade e caía perto). Teste novo.
+
+## Parte 34 — Pular no celular (correção 2)
+- Causa: Pular percorria a fila inteira de estações da região (modo near/country) antes de trocar de cidade. Agora só fica na cidade se as estações forem dela (modo city) e no máx. 2 trocas; senão salta para um país a >2.500 km.
