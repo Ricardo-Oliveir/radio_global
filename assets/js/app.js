@@ -251,7 +251,7 @@ E.loc.dataset.snap = 'peek';
 // Menu do celular: tela cheia com Descobrir (filtros), Favoritas e Mais (páginas, tema, idioma). Reaproveita as seções do desktop.
 { const B = document.body, tabs = [...E.mMenuBar.querySelectorAll('[data-mt]')];
   const setTab = t => { B.dataset.mtab = t; tabs.forEach(b => b.setAttribute('aria-selected', b.dataset.mt === t)); const r = document.querySelector('.layout-rail'); if (r) r.scrollTop = 0; E.mMore.scrollTop = 0; };
-  const openMenu = t => { B.classList.add('m-menu'); E.mMenuBar.hidden = false; E.mMenuBtn.setAttribute('aria-expanded', 'true'); setTab(t || 'disc'); if (!(history.state && history.state.wgMenu)) history.pushState({ wgMenu: 1 }, ''); };
+  const openMenu = t => { closeDoc(); B.classList.add('m-menu'); E.mMenuBar.hidden = false; E.mMenuBtn.setAttribute('aria-expanded', 'true'); setTab(t || 'disc'); if (!(history.state && history.state.wgMenu)) history.pushState({ wgMenu: 1 }, ''); };
   const closeUi = () => { B.classList.remove('m-menu'); E.mMenuBar.hidden = true; delete B.dataset.mtab; E.mMenuBtn.setAttribute('aria-expanded', 'false'); };
   const closeMenu = () => { if (history.state && history.state.wgMenu) history.back(); else closeUi(); };
   E.mMenuBtn.addEventListener('click', () => openMenu('disc')); E.mmClose.addEventListener('click', closeMenu);
@@ -585,7 +585,7 @@ function initTrip(){
 
 /* ---------- páginas (Sobre, Contato…) dentro do app, para o player continuar tocando ---------- */
 const DOC = /^\/(sobre|privacidade|cookies|termos|contato)\.html$/;
-const underDoc = () => [document.getElementById('main'), document.querySelector('.site-footer'), E.consent.parentElement, E.consent.parentElement.nextElementSibling].filter(Boolean);
+const underDoc = () => [document.getElementById('main'), document.querySelector('.site-footer'), E.consent.parentElement.nextElementSibling].filter(Boolean);
 const fitDoc = () => { E.pageView.style.top = Math.ceil(document.querySelector('.site-header').getBoundingClientRect().bottom) + 'px'; };
 function setDocOpen(on){ E.pageView.hidden = !on; underDoc().forEach(el => el.toggleAttribute('inert', on)); if (on) fitDoc(); }
 addEventListener('resize', () => { if (!E.pageView.hidden) fitDoc(); });
@@ -594,7 +594,7 @@ async function openDoc(url, push = true){
     const u = new URL(url, location.origin), html = await (await fetch(u.pathname)).text(), d = new DOMParser().parseFromString(html, 'text/html'), m = d.querySelector('main.doc');
     if (!m) throw new Error('doc');
     E.pageBody.replaceChildren(document.importNode(m, true)); E.pageBody.firstChild.removeAttribute('id'); document.title = d.title;
-    setDocOpen(true); E.pageView.scrollTop = 0; if (push) history.pushState({ doc: u.pathname }, '', u.pathname + u.hash);
+    setDocOpen(true); E.pageView.scrollTop = 0; if (push) history[history.state && history.state.wgMenu ? 'replaceState' : 'pushState']({ doc: u.pathname }, '', u.pathname + u.hash); // vindo do menu: substitui a entrada dele
     const t = E.pageBody.querySelector('h1'); if (t){ t.tabIndex = -1; t.focus({ preventScroll: true }); }
     if (u.hash){ const el = E.pageBody.querySelector(u.hash); el && el.scrollIntoView(); }
   } catch { location.href = url; }
@@ -604,6 +604,7 @@ function closeDoc(push = true){
   setDocOpen(false); E.pageBody.replaceChildren(); document.title = 'GLOBO SOUND · The world. One frequency.';
   if (push && DOC.test(location.pathname)) history.pushState({}, '', '/');
 }
+E.searchBtn.addEventListener('click', () => closeDoc());
 document.addEventListener('click', e => {
   const a = e.target.closest('a[href]'); if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || a.target === '_blank') return;
   const raw = a.getAttribute('href');
