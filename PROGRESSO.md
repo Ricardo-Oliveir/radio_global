@@ -183,3 +183,6 @@ Limites de verificação até agora: não há acesso daqui ao Radio Browser, ao 
 
 ## Parte 35 — Páginas de texto traduzidas
 - Sobre, Contato, Privacidade, Cookies e Termos agora traduzem para EN/ES (dicionário DOC_EN/DOC_ES em i18n.js, por trecho de texto, já que links dividem os parágrafos). Título 'Como as sugestões funcionam' virou 'Créditos e fontes de dados'. Teste novo verifica que não sobra português.
+
+## Parte 36 — Aba Mais do celular organizada
+- Páginas em cartão com ícones e setas; Preferências: tema, idioma em botões PT/EN/ES e Preferências de anúncios. Tocar numa página fecha o menu e abre a página.

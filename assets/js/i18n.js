@@ -234,6 +234,8 @@ const DOC_ES = {
 // só entram os que ainda não existem nos dicionários principais
 for (const [k, v] of Object.entries(DOC_EN)) if (!(k in EN)) EN[k] = v;
 for (const [k, v] of Object.entries(DOC_ES)) if (!(k in ES)) ES[k] = v;
+Object.assign(EN, { 'Páginas': 'Pages', 'Preferências': 'Preferences', 'Tema claro/escuro': 'Light/dark theme', 'Idioma': 'Language', 'Preferências de anúncios': 'Ad preferences', 'Favoritas': 'Favorites', 'Mais': 'More' });
+Object.assign(ES, { 'Páginas': 'Páginas', 'Preferências': 'Preferencias', 'Tema claro/escuro': 'Tema claro/oscuro', 'Idioma': 'Idioma', 'Preferências de anúncios': 'Preferencias de anuncios', 'Favoritas': 'Favoritas', 'Mais': 'Más' });
 const km = n => n;
 const RULES = {
   en: [[/^Estações de (.+)\.$/, (m, a) => `Stations in ${a}.`], [/^Estações \((\d+)\)$/, (m, a) => `Stations (${a})`], [/^(.+) · (\d+) km do destino$/, (m, a, b) => `${a} · ${b} km from destination`], [/^(.+) está fora do ar\. Tentando (.+)…$/, (m, a, b) => `${a} is off the air. Trying ${b}…`],

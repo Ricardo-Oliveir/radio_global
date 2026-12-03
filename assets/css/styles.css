@@ -785,8 +785,16 @@ body.bigglobe .ad-panel,body.bigglobe .pop-bg,body.bigglobe #popBtn{display:none
   body[data-mtab="disc"] #descobrir .chips,body[data-mtab="disc"] .filters{display:flex!important}
   body[data-mtab="more"] main>.layout-rail{display:none!important}
   body[data-mtab="more"] .m-more{display:flex;flex-direction:column;gap:10px;position:fixed;inset:0;z-index:80;background:var(--bg);overflow:auto;padding:calc(76px + env(safe-area-inset-top)) 14px 120px}
-  .m-more h2{font:600 12px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin:10px 0 2px}
-  .m-more a,.m-more button{display:flex;align-items:center;min-height:52px;padding:0 16px;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--text);font:600 15px var(--body,inherit);text-decoration:none;text-align:left;cursor:pointer}
-  .m-lang{display:flex;align-items:center;justify-content:space-between;min-height:52px;padding:0 16px;border:1px solid var(--line);border-radius:14px;background:var(--surface);font-weight:600}
-  .m-lang select{min-height:40px;border-radius:10px;border:1px solid var(--line);background:var(--surface2);color:var(--text);padding:0 10px}
+  .m-more h2{font:600 12px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin:14px 4px 0}
+  .m-card{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:16px;background:var(--surface);overflow:hidden}
+  .m-card>a,.m-card>.m-row{display:flex;align-items:center;gap:14px;min-height:56px;padding:0 16px;border:0;border-radius:0;border-top:1px solid var(--line);background:transparent;color:var(--text);font:500 15px var(--body,inherit);text-decoration:none;text-align:left;cursor:pointer;width:100%}
+  .m-card>:first-child{border-top:0}
+  .m-card .mi{width:22px;height:22px;flex:none;color:var(--coral)}
+  .m-card .mi svg{width:22px;height:22px;display:block}
+  .m-card .mt{flex:1;min-width:0}
+  .m-card .chev{width:18px;height:18px;flex:none;color:var(--dim)}
+  .m-val{font-size:18px;color:var(--dim)}
+  .m-seg{display:flex;gap:4px;padding:3px;border:1px solid var(--line);border-radius:12px;background:var(--surface2,transparent)}
+  .m-seg button{min-width:46px;min-height:36px;padding:0 10px;border:0;border-radius:9px;background:transparent;color:var(--dim);font:600 13px var(--mono);cursor:pointer}
+  .m-seg button[aria-pressed="true"]{background:var(--coral);color:#fff}
 }
