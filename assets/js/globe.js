@@ -259,10 +259,17 @@ void main(){
     const { ctx, W, H, dpr } = this, R = this.R, cx = W / 2, cy = this.CY, useGL = !!(this.G && this.tex && this.tex.gl);
     if (useGL){ this.renderGL(R, cx, cy); this.patchTick(R); }
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
-    if (!this.stars){ let sd = 7; const rn = () => (sd = (sd * 16807) % 2147483647) / 2147483647; this.stars = Array.from({ length: this.lite ? 70 : 150 }, () => ({ x: rn(), y: rn(), r: .4 + rn() * 1.1, p: rn() * 6.28, s: .4 + rn() * 1.4 })); }
+    // Estrelas: campo denso em 3 camadas de profundidade (as de trás mexem menos), tamanhos variados, algumas grandes com brilho, cintilação suave.
+    if (!this.stars){ let sd = 7; const rn = () => (sd = (sd * 16807) % 2147483647) / 2147483647, TINT = ['#ffffff', '#dfe9ff', '#bcd2ff', '#fff1d8']; this.stars = Array.from({ length: this.lite ? 220 : 520 }, () => { const d = .25 + rn() * .75, big = rn() > .965; return { x: rn(), y: rn(), d, r: big ? 1.5 + rn() * .9 : .35 + rn() * .75 * d + .25, big, c: TINT[(rn() * 4) | 0], p: rn() * 6.28, s: .5 + rn() * 1.6 }; }); }
     {
-      const light = document.documentElement.dataset.theme === 'light', off = (this.lon * .0016) % 1; ctx.fillStyle = light ? '#ffffff' : '#dfe9ff';
-      for (const st of this.stars){ const x = ((st.x - off) % 1 + 1) % 1 * W, y = st.y * H; if (Math.hypot(x - cx, y - cy) < R * 1.08) continue; ctx.globalAlpha = (light ? .45 : .25) + (light ? .5 : .6) * (this.reduce ? .6 : .5 + .5 * Math.sin(now / 900 * st.s + st.p)); ctx.beginPath(); ctx.arc(x, y, st.r * (light ? 1.4 : 1), 0, 6.2832); ctx.fill(); }
+      const light = document.documentElement.dataset.theme === 'light', lim = R * 1.08;
+      for (const st of this.stars){
+        const off = (this.lon * .0016 * st.d) % 1, x = ((st.x - off) % 1 + 1) % 1 * W, y = st.y * H; if (Math.hypot(x - cx, y - cy) < lim) continue;
+        const tw = this.reduce ? .6 : .5 + .5 * Math.sin(now / 900 * st.s + st.p), a = (light ? .4 : .3 + .4 * st.d) + (light ? .5 : .55) * tw * (light ? 1 : st.d);
+        ctx.fillStyle = light ? '#ffffff' : st.c; ctx.globalAlpha = Math.min(1, a); const r = st.r * (light ? 1.4 : 1);
+        if (r < 1){ ctx.fillRect(x - r, y - r, r * 2, r * 2); } else { ctx.beginPath(); ctx.arc(x, y, r, 0, 6.2832); ctx.fill(); }
+        if (st.big && !light){ ctx.globalAlpha = Math.min(1, a) * .18; ctx.beginPath(); ctx.arc(x, y, r * 3.2, 0, 6.2832); ctx.fill(); }
+      }
       ctx.globalAlpha = 1;
     }
     const glow = ctx.createRadialGradient(cx, cy, R * .97, cx, cy, R * 1.22);
