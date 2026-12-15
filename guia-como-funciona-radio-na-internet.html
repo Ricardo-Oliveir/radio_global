@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Como funciona uma rádio na internet · GLOBO SOUND</title><meta name="description" content="Do estúdio ao seu navegador: servidores de streaming, formatos de áudio, buffer e por que cada rádio soa diferente.">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#0a0a0a"><link rel="canonical" href="__SITE_URL__/guia-como-funciona-radio-na-internet.html">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<meta property="og:title" content="Como funciona uma rádio na internet · GLOBO SOUND"><meta property="og:description" content="Do estúdio ao seu navegador: servidores de streaming, formatos de áudio, buffer e por que cada rádio soa diferente."><meta property="og:site_name" content="GLOBO SOUND"><meta property="og:image" content="__SITE_URL__/assets/img/og-image.png"><meta property="og:url" content="__SITE_URL__/guia-como-funciona-radio-na-internet.html">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@600;700&display=swap">
+<link rel="stylesheet" href="/assets/css/styles.css">__ADS_HEAD__</head>
+<body class="doc-page">
+<header class="site-header"><div class="wrap" style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:10px">
+<a class="brand" href="/" aria-label="GLOBO SOUND, página inicial"><img src="/assets/img/mark.svg" width="34" height="34" alt=""><span class="brand-text"><span class="brand-name">GLOBO <b>SOUND</b></span><span class="brand-tag">THE WORLD. ONE FREQUENCY.</span></span></a>
+<a class="btn" href="/">Início</a></div></header>
+<main class="doc" id="main">
+<p class="dim"><a href="/guia.html">← Guia</a> · 5 min de leitura · Atualizado em 14 de dezembro de 2026</p>
+<h1>Como funciona uma rádio na internet</h1>
+<p class="lead">Do estúdio ao seu navegador: servidores de streaming, formatos de áudio, buffer e por que cada rádio soa diferente.</p>
+<p>Ouvir uma rádio pela internet parece simples: você toca no botão e o som começa. Por trás disso existe uma cadeia curta, mas cheia de detalhes, que explica por que algumas estações entram na hora e outras demoram, e por que o volume e a qualidade mudam de uma rádio para outra.</p>
+<h2>Do estúdio ao servidor de streaming</h2>
+<p>A emissora pega o áudio da mesa de som (música, locução, comerciais) e o envia a um programa chamado <b>codificador</b>. Ele comprime o som em um formato como MP3 ou AAC e o manda, em tempo real, para um <b>servidor de streaming</b>. Os mais conhecidos são o Icecast e o SHOUTcast, mas muitas rádios usam serviços de hospedagem que fazem esse papel para dezenas de estações ao mesmo tempo.</p>
+<p>O servidor não guarda um arquivo para você baixar. Ele recebe o fluxo contínuo (o <i>stream</i>) e o repete para cada ouvinte conectado. Por isso uma rádio com muitos ouvintes simultâneos precisa de mais banda no servidor, e por isso transmissões pequenas às vezes caem em horários de pico.</p>
+<h2>Como o áudio chega até você</h2>
+<p>Existem duas formas principais de entrega:</p>
+<ul>
+<li><b>Fluxo contínuo por HTTP.</b> O navegador abre uma conexão e o servidor vai enviando o áudio sem parar. É o modelo clássico do Icecast e do SHOUTcast, e o que a maioria das rádios pequenas usa.</li>
+<li><b>HLS.</b> O áudio é cortado em pedaços de poucos segundos, listados num arquivo de índice (com extensão <code>.m3u8</code>). O player baixa os pedaços em sequência. É comum em rádios maiores, porque se adapta melhor a redes instáveis e a grandes audiências, mas tende a ter alguns segundos a mais de atraso.</li>
+</ul>
+<h2>Formatos e taxa de bits</h2>
+<p>O formato define como o som é comprimido. MP3 é o mais difundido e toca em praticamente qualquer aparelho. AAC e AAC+ conseguem qualidade parecida com menos dados, o que ajuda em conexões móveis. A <b>taxa de bits</b> (em kbps) diz quantos dados por segundo a rádio envia: quanto maior, melhor tende a ser o som, e mais dados você gasta. Estações de fala costumam usar 32 a 64 kbps; as de música, 96 a 192 kbps.</p>
+<h2>Buffer: por que o som demora um pouco para começar</h2>
+<p>O player não toca o primeiro bit que recebe. Ele junta alguns segundos de áudio em memória, o <b>buffer</b>, antes de começar. Isso protege contra pequenas falhas de rede: se a conexão oscilar por um instante, o som continua saindo do buffer. O custo é um pequeno atraso. Por isso o que você ouve numa rádio pela internet está sempre alguns segundos atrás do que sai no ar pelo rádio comum.</p>
+<h2>Por que cada rádio soa com um volume diferente</h2>
+<p>Cada emissora ajusta o próprio processamento de áudio e não existe um padrão único de volume entre elas. Ao trocar de estação, é normal notar saltos de volume. Se isso incomoda, deixe o volume do aparelho em um nível moderado e use o controle do player para ajustar cada estação.</p>
+<h2>E o GLOBO SOUND nisso tudo?</h2>
+<p>O GLOBO SOUND não grava nem retransmite nenhuma rádio. O player do seu navegador se conecta direto ao servidor da emissora, e o site cuida de encontrar a estação certa para o lugar que você escolheu no globo. Se quiser saber o que fazer quando uma estação não toca, leia <a href="/guia-radio-nao-toca-o-que-fazer.html">Rádio não toca: o que fazer</a>.</p>
+<h2>Leia também</h2>
+<ul><li><a href="/guia-radio-nao-toca-o-que-fazer.html">Rádio não toca: o que fazer</a></li><li><a href="/guia-hora-local-e-fusos-no-mundo.html">Hora local, fusos horários e a linha entre o dia e a noite</a></li><li><a href="/guia-am-fm-e-radio-online.html">AM, FM e rádio online: o que muda</a></li></ul>
+<p class="dim">Equipe GLOBO SOUND. Encontrou um erro? Fale pela página de <a href="/contato.html">contato</a>.</p>
+</main>
+<footer class="site-footer">__DEV_BLOCK__<div class="wrap copy"><p>© GLOBO SOUND. <a href="/sobre.html">Sobre</a> · <a href="/contato.html">Contato</a> · <a href="/privacidade.html">Privacidade</a> · <a href="/cookies.html">Cookies</a> · <a href="/termos.html">Termos</a></p></div></footer>
+</body></html>

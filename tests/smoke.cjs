@@ -292,7 +292,7 @@ const WIDTHS_ = process.env.W ? process.env.W.split(',').map(Number) : WIDTHS;
       ok('390px · menu: aba Favoritas mostra só as favoritas', m2.length === 1 && m2b.length === 0, [m2, m2b]);
       await page.click('[data-mt="more"]'); await page.waitForTimeout(200);
       const lk = await page.evaluate(() => [...document.querySelectorAll('#mMore a')].map(a => a.getAttribute('href')));
-      ok('390px · menu: aba Mais lista as páginas do site', lk.length === 5 && lk.some(h => h.includes('privacidade')), lk);
+      ok('390px · menu: aba Mais lista as páginas do site', lk.length === 6 && lk.some(h => h.includes('privacidade')), lk);
       await page.click('#mmClose'); await page.waitForTimeout(300);
       const m3 = await page.evaluate(() => ({ open: document.body.classList.contains('m-menu'), g: document.getElementById('globe').getClientRects().length > 0 }));
       ok('390px · menu: voltar fecha e mostra o globo', !m3.open && m3.g, m3);
@@ -475,7 +475,7 @@ const WIDTHS_ = process.env.W ? process.env.W.split(',').map(Number) : WIDTHS;
     const base = JSON.parse(fs.readFileSync('assets/cities.json', 'utf8')), sm = fs.readFileSync('dist/sitemap.xml', 'utf8');
     const pg = call('br/jacutinga'), ct = call('br'), nf = call('zz/nada');
     ok('SEO: página de cidade com título, canonical e link para o globo', pg.code === 200 && /<title>Rádios ao vivo de Jacutinga/.test(pg.body) && /rel="canonical" href="https:\/\/[^"]+\/radios\/br\/jacutinga\/"/.test(pg.body) && /href="\/\?c=br\/jacutinga"/.test(pg.body) && /s-maxage/.test(pg.h['Cache-Control']), pg.body.slice(0, 200));
-    ok('SEO: página de país, 404 e sitemap com cidades', ct.code === 200 && /Jacutinga/.test(ct.body) && nf.code === 404 && /\/radios\/br\/jacutinga\//.test(sm) && (sm.match(/<loc>/g) || []).length > 4000, null);
+    ok('SEO: página de país, 404 e sitemap com cidades', ct.code === 200 && /Jacutinga/.test(ct.body) && nf.code === 404 && /noindex/.test(pg.body) && !/\/radios\//.test(sm) && /\/guia\.html/.test(sm) && (sm.match(/<loc>/g) || []).length >= 14, null);
     { const A1 = citySlugs(base), A2 = apiSlugs(base); ok('SEO: slugs do app e da página são idênticos', base.every(c => A1.get(c) === A2.get(c)), null); }
     ok('repositório enxuto: poucos arquivos no deploy', (function n(d){ return fs.readdirSync(d, { withFileTypes: true }).reduce((a, e) => a + (e.isDirectory() ? n(d + '/' + e.name) : 1), 0); })('dist') < 200, null);
     const { ctx, page, errs } = await newPage(browser, 390, A.url);

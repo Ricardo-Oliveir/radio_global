@@ -798,3 +798,7 @@ body.bigglobe .ad-panel,body.bigglobe .pop-bg,body.bigglobe #popBtn{display:none
   .m-seg button{min-width:46px;min-height:36px;padding:0 10px;border:0;border-radius:9px;background:transparent;color:var(--dim);font:600 13px var(--mono);cursor:pointer}
   .m-seg button[aria-pressed="true"]{background:var(--coral);color:#fff}
 }
+/* Home: bloco de texto sobre o site (conteúdo para leitura; escondido na tela cheia do celular) */
+.about-links{list-style:disc;padding-left:20px;display:grid;gap:6px}
+.about-links a{display:inline-block}
+#sobre-site p{margin:0 0 .9em}

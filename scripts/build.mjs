@@ -35,8 +35,9 @@ if (client && !okClient) console.warn('Aviso: GOOGLE_ADSENSE_CLIENT inválido (u
 if (okClient && !/^\d+$/.test(slot) && !Object.keys(slots).length) console.warn('Aviso: defina GOOGLE_ADSENSE_SLOT (só dígitos) para exibir anúncios.');
 if (!contact) console.warn('Aviso: defina CONTACT_EMAIL; a página Sobre mostrará que o contato não foi configurado.');
 
+const GUIAS = readdirSync('.').filter(f => /^guia(-[a-z0-9-]+)?\.html$/.test(f)).map(f => f.replace(/\.html$/, '')).sort();
 rmSync(OUT, { recursive: true, force: true }); mkdirSync(OUT, { recursive: true });
-for (const f of ['index.html', 'sobre.html', 'privacidade.html', 'cookies.html', 'termos.html', 'contato.html', 'manifest.webmanifest', 'favicon.ico']) cpSync(f, join(OUT, f));
+for (const f of ['index.html', 'sobre.html', 'privacidade.html', 'cookies.html', 'termos.html', 'contato.html', ...GUIAS.map(g => g + '.html'), 'manifest.webmanifest', 'favicon.ico']) cpSync(f, join(OUT, f));
 cpSync('assets', join(OUT, 'assets'), { recursive: true });
 cpSync('anuncios', join(OUT, 'anuncios'), { recursive: true });
 writeFileSync(join(OUT, 'anuncios/lista.json'), JSON.stringify({ itens: listar('anuncios') }) + '\n');
@@ -52,9 +53,7 @@ writeFileSync(join(OUT, 'assets/js/config.js'), `// Gerado por scripts/build.mjs
 writeFileSync(join(OUT, 'ads.txt'), okClient ? `google.com, ${client.replace(/^ca-/, '')}, DIRECT, f08c47fec0942fa0\n` : readFileSync('ads.txt', 'utf8')); // ads.txt do AdSense (também existe na raiz do projeto)
 writeFileSync(join(OUT, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
 
-// ---- Páginas /radios/... são geradas por api/radios.js (sem milhares de arquivos); aqui só entram no sitemap.
-import { index as radiosIndex, urls as radiosUrls } from '../api/_lib/radios.js';
-const urls = radiosUrls(radiosIndex(JSON.parse(readFileSync('assets/cities.json', 'utf8'))));
-const pages = ['', 'sobre.html', 'contato.html', 'privacidade.html', 'cookies.html', 'termos.html'];
-writeFileSync(join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${pages.map(p => `  <url><loc>${SITE}/${p}</loc></url>`).concat(urls.map(u => `  <url><loc>${SITE}${u}</loc></url>`)).join('\n')}\n</urlset>\n`);
+// ---- Sitemap: só páginas com conteúdo próprio. As páginas /radios/... (geradas por api/radios.js) têm texto curto e parecido, por isso levam noindex e ficam fora.
+const pages = ['', 'sobre.html', 'contato.html', ...GUIAS.map(g => g + '.html'), 'privacidade.html', 'cookies.html', 'termos.html'];
+writeFileSync(join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${pages.map(p => `  <url><loc>${SITE}/${p}</loc></url>`).join('\n')}\n</urlset>\n`);
 console.log(`GLOBO SOUND build ok · ${SITE} · anúncios: ${okClient ? 'configurados' : 'desligados'} · desenvolvedor: ${devBlock ? 'exibido' : 'não configurado'}`);

@@ -584,7 +584,7 @@ function initTrip(){
 }
 
 /* ---------- páginas (Sobre, Contato…) dentro do app, para o player continuar tocando ---------- */
-const DOC = /^\/(sobre|privacidade|cookies|termos|contato)\.html$/;
+const DOC = /^\/(sobre|privacidade|cookies|termos|contato|guia(-[a-z0-9-]+)?)\.html$/;
 const underDoc = () => [document.getElementById('main'), document.querySelector('.site-footer'), E.consent.parentElement.nextElementSibling].filter(Boolean);
 const fitDoc = () => { E.pageView.style.top = Math.ceil(document.querySelector('.site-header').getBoundingClientRect().bottom) + 'px'; };
 function setDocOpen(on){ E.pageView.hidden = !on; underDoc().forEach(el => el.toggleAttribute('inert', on)); if (on) fitDoc(); }
